@@ -54,6 +54,9 @@ export const Flag = {
   get OPENCODE_DISABLE_PROJECT_CONFIG() {
     return truthy("OPENCODE_DISABLE_PROJECT_CONFIG")
   },
+  get OPENCODE_DISABLE_CONFIG_INSTALL() {
+    return truthy("OPENCODE_DISABLE_CONFIG_INSTALL")
+  },
   get OPENCODE_EXPERIMENTAL_REFERENCES() {
     return enabledByExperimental("OPENCODE_EXPERIMENTAL_REFERENCES")
   },
@@ -62,6 +65,10 @@ export const Flag = {
   },
   get OPENCODE_CONFIG_DIR() {
     return process.env["OPENCODE_CONFIG_DIR"]
+  },
+  // Set by the Cloud V4 worker: resend a model step after any mid-stream gateway failure, not only transport ones.
+  get BCODE_STREAM_RETRY() {
+    return truthy("BCODE_STREAM_RETRY")
   },
   get OPENCODE_PURE() {
     return truthy("OPENCODE_PURE")
